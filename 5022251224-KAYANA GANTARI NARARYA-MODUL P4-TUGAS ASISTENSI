@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+typedef long long ll; // tujuan ganti data type long long menjadi ll (pemendekan aj)
+
+// fungsi faktorial
+unsigned long long fact_rec(unsigned int n) {
+    if (n <= 1) return 1ULL;             // perbaikan: variabel harus 'n', bukan 'x'
+    return (unsigned long long)n * fact_rec(n - 1); // perbaikan: n - 1, bukan n - 0
+}
+
+int main(void) {
+    int menu;
+    ll a, b;               // perbaikan: deklarasi a dan b dengan tipe ll
+    unsigned int n;
+
+    do {
+        puts("\n=== Kalkulator Simple ===");
+        puts("1. Tambah       (a + b)");
+        puts("2. Kurang       (a - b)");
+        puts("3. Kali         (a * b)");
+        puts("4. Bagi (int)   (a / b)");
+        puts("5. Faktorial    (n!) [rekursif]");
+        puts("0. Keluar");
+        printf("Pilih: ");
+        if (scanf("%d", &menu) != 1) return 1;       // perbaikan: scanf harus %d karena menu bertipe int
+
+        if (menu == 0) break; // fungsi break loop
+
+        switch (menu) {       // perbaikan: sebelumnya 'manu' (typo)
+            case 1:
+                printf("Masukkan a b: ");
+                if (scanf("%lld %lld", &a, &b) != 2) break;
+                printf("Hasil: %lld\n", a + b);
+                break;
+            case 2:
+                printf("Masukkan a b: ");
+                if (scanf("%lld %lld", &a, &b) != 2) break;
+                printf("Hasil: %lld\n", a - b);
+                break;
+            case 3:
+                printf("Masukkan a b: ");
+                if (scanf("%lld %lld", &a, &b) != 2) break;
+                printf("Hasil: %lld\n", a * b);
+                break;
+            case 4:
+                printf("Masukkan a b: ");
+                if (scanf("%lld %lld", &a, &b) != 2) break;
+                if (b == 0) 
+                    puts("Error: pembagi 0.");
+                else        
+                    printf("Hasil: %lld\n", a / b); 
+                break;
+            case 5:
+                printf("Masukkan n (0..20 disarankan): ");
+                if (scanf("%u", &n) != 1) break;
+                printf("Hasil: %llu\n", fact_rec(n));
+                break;
+            default:
+                puts("Menu tidak dikenali.");
+        }
+    } while (1);
+
+    puts("Selesai. Terima kasih!");
+    return 0;
+}
